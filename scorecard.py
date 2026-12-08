@@ -179,6 +179,8 @@ def public_note(r):
         return head + ("runner stopped out at entry. Trade closed." if closed else "runner still open with its stop at entry.")
     if r["status"] == "Stopped out":
         return "Stopped out. Trade closed."
+    if closed:
+        return "Closed manually before T1. Trade closed."
     if (r.get("stop_basis") or "").lower().startswith("assumed"):
         return "No stop was published; the scorecard uses the prior weekly candle."
     return ""
