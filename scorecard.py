@@ -176,9 +176,13 @@ def public_note(r):
     closed = "Trade closed" in (r.get("note") or "")
     if r["status"] == "T1 hit":
         head = f"Half closed at T1 ({num(r['banked_r']):+.2f}R banked); "
+        if closed and "profits taken" in (r.get("note") or "").lower():
+            return f"Half closed at T1; runner closed manually (profits taken), {num(r['r_now']):+.2f}R total. Trade closed."
         return head + ("runner stopped out at entry. Trade closed." if closed else "runner still open with its stop at entry.")
     if r["status"] == "Stopped out":
         return "Stopped out. Trade closed."
+    if closed and "profits taken" in (r.get("note") or "").lower():
+        return "Profits taken: closed manually before T1. Trade closed."
     if closed:
         return "Closed manually before T1. Trade closed."
     if (r.get("stop_basis") or "").lower().startswith("assumed"):
