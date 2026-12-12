@@ -183,6 +183,8 @@ def public_note(r):
         return "Stopped out. Trade closed."
     if closed and "profits taken" in (r.get("note") or "").lower():
         return "Profits taken: closed manually before T1. Trade closed."
+    if closed and "cut:" in (r.get("note") or "").lower():
+        return f"Cut: closed manually at {num(r['r_now']):+.2f}R before T1. Trade closed."
     if closed:
         return "Closed manually before T1. Trade closed."
     if (r.get("stop_basis") or "").lower().startswith("assumed"):
