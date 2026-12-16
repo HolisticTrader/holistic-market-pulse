@@ -174,6 +174,8 @@ PUBLIC_PATH = os.path.join(HERE, "scorecard", "public.csv")
 def public_note(r):
     """A note with no price levels (entry, stop and targets stay behind the Substack paywall)."""
     closed = "Trade closed" in (r.get("note") or "")
+    if r["status"] == "No fill":
+        return "No fill: price never traded into the entry zone. No trade. Trade closed."
     if r["status"] == "T1 hit":
         head = f"Half closed at T1 ({num(r['banked_r']):+.2f}R banked); "
         if closed and "profits taken" in (r.get("note") or "").lower():
